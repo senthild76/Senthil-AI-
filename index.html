@@ -1,34 +1,81 @@
 <!DOCTYPE html>
 <html lang="en">
-  <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>LinkedIn Job Agent – Senthil Kumar Damodaran</title>
-    <script src="https://cdn.tailwindcss.com"></script>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
-    <style>
-      body {
-        font-family: 'Inter', sans-serif;
-      }
-      /* Custom scrollbar for webkit */
-      ::-webkit-scrollbar {
-        width: 6px;
-        height: 6px;
-      }
-      ::-webkit-scrollbar-track {
-        background: transparent;
-      }
-      ::-webkit-scrollbar-thumb {
-        background: #cbd5e1;
-        border-radius: 3px;
-      }
-      ::-webkit-scrollbar-thumb:hover {
-        background: #94a3b8;
-      }
-    </style>
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SSKY Photography — Bird Portfolio</title>
+  <link rel="stylesheet" href="style.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&display=swap" rel="stylesheet">
 </head>
-  <body class="bg-slate-50 text-slate-900 h-screen overflow-hidden">
-    <div id="root"></div>
-    <script type="module" src="/index.tsx"></script>
-  </body>
+<body>
+
+<!-- ── Header ── -->
+<header>
+  <div class="header-inner">
+    <a class="logo" href="#">
+      <div class="logo-icon">🦅</div>
+      <span class="logo-text">SSKY <span>Photography</span></span>
+    </a>
+
+    <div class="header-search">
+      <span class="search-icon">🔍</span>
+      <input id="search" type="search" placeholder="Search species or scientific name…" autocomplete="off">
+    </div>
+
+    <div class="header-actions">
+      <span class="stats-badge" id="resultCount">— species</span>
+      <button class="theme-toggle" id="themeToggle" title="Toggle light/dark mode">🌙</button>
+    </div>
+  </div>
+</header>
+
+<!-- ── Controls ── -->
+<div class="controls">
+  <span class="controls-label">Year</span>
+  <div class="year-filters">
+    <button class="year-btn active" data-year="all">All</button>
+    <button class="year-btn" data-year="2026">2026</button>
+    <button class="year-btn" data-year="2025">2025</button>
+    <button class="year-btn" data-year="2024">2024</button>
+    <button class="year-btn" data-year="2022">2022</button>
+    <button class="year-btn" data-year="2020">2020</button>
+  </div>
+  <select class="sort-select" id="sort">
+    <option value="az">A → Z</option>
+    <option value="za">Z → A</option>
+    <option value="newest">Newest first</option>
+    <option value="oldest">Oldest first</option>
+    <option value="most">Most photos</option>
+  </select>
+</div>
+
+<!-- ── Grid ── -->
+<div class="grid" id="grid"></div>
+
+<!-- ── Lightbox ── -->
+<div class="lightbox" id="lightbox" role="dialog" aria-modal="true">
+  <div class="lightbox-inner">
+    <button class="lightbox-close" id="lbClose" aria-label="Close">&#10005;</button>
+    <button class="lightbox-nav lightbox-prev" id="lbPrev" aria-label="Previous">&#8249;</button>
+    <div class="lightbox-img-wrap">
+      <img id="lbImg" src="" alt="">
+    </div>
+    <button class="lightbox-nav lightbox-next" id="lbNext" aria-label="Next">&#8250;</button>
+    <div class="lightbox-caption">
+      <div class="name" id="lbName"></div>
+      <div class="sci" id="lbSci"></div>
+      <div class="counter" id="lbCounter"></div>
+    </div>
+  </div>
+</div>
+
+<!-- ── Footer ── -->
+<footer>
+  &copy; 2026 SSKY Photography &nbsp;&middot;&nbsp; All images are property of the photographer
+</footer>
+
+<script src="data.js"></script>
+<script src="app.js"></script>
+</body>
 </html>
